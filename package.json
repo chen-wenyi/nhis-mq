@@ -1,0 +1,38 @@
+{
+  "name": "nhis-mq",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --outfile=dist/index.js",
+    "start": "node dist/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "local:build": "docker build -t nhis-mq:latest .",
+    "local:run": "docker run -p 3500:3500 nhis-mq:latest",
+    "publish": "docker build --platform=linux/amd64 -t ghcr.io/chen-wenyi/nhis-mq:latest . && docker push ghcr.io/chen-wenyi/nhis-mq:latest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "ably": "^2.17.1",
+    "amqplib": "^0.10.9",
+    "axios": "^1.13.4",
+    "dotenv": "^17.2.3",
+    "fast-xml-parser": "^5.3.4",
+    "lodash": "^4.17.23",
+    "luxon": "^3.7.2",
+    "mongodb": "^7.0.0",
+    "openai": "^6.17.0",
+    "resend": "^6.9.1",
+    "uuid": "^13.0.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.8",
+    "@types/lodash": "^4.17.23",
+    "@types/luxon": "^3.7.1",
+    "esbuild": "^0.27.2",
+    "ts-node": "^10.9.2"
+  }
+}
